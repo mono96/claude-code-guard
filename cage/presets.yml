@@ -1,0 +1,25 @@
+presets:
+  base:
+    allow:
+      - "."                    # カレントディレクトリのみ自由に操作可能
+      - "/private/tmp"         # macOS tmpディレクトリ
+      - "/var/folders"         # macOS mktemp
+      - "/Library/Caches"      # macOS app caches
+      - "$HOME/Library/Caches" # macOS app caches
+      - "$HOME/.npm"           # npm cache
+      - "$HOME/.local/share"   # CLIツール用データ
+
+  git-enabled:
+    allow-git: true
+    allow-keychain: true       # macOS only
+
+  claude-code:
+    allow:
+      - "$CLAUDE_CONFIG_DIR"   # ~/.claude (設定・履歴等)
+
+auto-presets:
+  - command: claude
+    presets:
+      - base
+      - git-enabled
+      - claude-code
